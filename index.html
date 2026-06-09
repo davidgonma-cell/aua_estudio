@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUA Pure Water – Solución para tu negocio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --aua-blue: #1a6fc4;
+    --aua-blue-dark: #0d4f9c;
+    --aua-blue-light: #e8f2fc;
+    --aua-cyan: #2bb5e0;
+    --aua-white: #ffffff;
+    --aua-gray-light: #f5f8fc;
+    --aua-gray: #6b7a8d;
+    --aua-text: #1a2333;
+    --aua-success: #27ae60;
+    --aua-danger: #e74c3c;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(26,111,196,0.10);
+    --shadow-md: 0 8px 40px rgba(26,111,196,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--aua-gray-light);
+    color: var(--aua-text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: white;
+    border-bottom: 2px solid var(--aua-blue-light);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(26,111,196,0.08);
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-aua-svg {
+    height: 42px;
+    width: auto;
+    display: block;
+    /* The real logo viewBox is 806x766 — crop to show only the aua letters (top ~260px) */
+    max-height: 42px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .nav-tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--aua-gray);
+  }
+  .nav-tab.active {
+    background: var(--aua-blue);
+    color: white;
+  }
+  .nav-tab:hover:not(.active) {
+    background: var(--aua-blue-light);
+    color: var(--aua-blue);
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 16px 64px;
+  }
+
+  /* SECTION PANELS */
+  .panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--aua-blue-dark) 0%, var(--aua-blue) 55%, var(--aua-cyan) 100%);
+    border-radius: 20px;
+    padding: 40px 36px 36px;
+    color: white;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 15px;
+    opacity: 0.85;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(26,111,196,0.06);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--aua-blue);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .step-badge {
+    background: var(--aua-blue);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* FORM ELEMENTS */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--aua-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #dde4ef;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--aua-text);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--aua-blue);
+    box-shadow: 0 0 0 3px rgba(26,111,196,0.10);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* RADIO / CHECK GROUPS */
+  .option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .option-btn {
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1.5px solid #dde4ef;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--aua-text);
+    transition: all 0.18s;
+    user-select: none;
+  }
+  .option-btn:hover { border-color: var(--aua-blue); color: var(--aua-blue); }
+  .option-btn.selected {
+    background: var(--aua-blue);
+    border-color: var(--aua-blue);
+    color: white;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    margin-bottom: 28px;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--aua-gray);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    background: var(--aua-blue-light);
+    border-radius: 999px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--aua-blue), var(--aua-cyan));
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--aua-blue);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--aua-blue-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,111,196,0.3); }
+  .btn-secondary {
+    background: var(--aua-blue-light);
+    color: var(--aua-blue);
+  }
+  .btn-secondary:hover { background: #d0e6f8; }
+  .btn-success {
+    background: var(--aua-success);
+    color: white;
+  }
+  .btn-success:hover { background: #219a52; }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  /* CALENDAR PICKER */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .cal-day-name {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--aua-gray);
+    padding: 4px 0;
+    text-transform: uppercase;
+  }
+  .cal-day {
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .cal-day:hover:not(.empty):not(.past) { background: var(--aua-blue-light); color: var(--aua-blue); }
+  .cal-day.past { color: #ccc; cursor: default; }
+  .cal-day.empty { cursor: default; }
+  .cal-day.selected { background: var(--aua-blue); color: white; }
+  .cal-day.today { font-weight: 700; color: var(--aua-blue); border: 1.5px solid var(--aua-blue); }
+
+  .time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .time-slot {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #dde4ef;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .time-slot:hover { border-color: var(--aua-blue); color: var(--aua-blue); }
+  .time-slot.selected { background: var(--aua-blue); border-color: var(--aua-blue); color: white; }
+
+  /* RENTABILIDAD */
+  /* WATER ROW — desktop */
+  .water-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 36px;
+    gap: 10px;
+    align-items: end;
+    background: #f8fafd;
+    border: 1.5px solid #dde4ef;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .water-row .remove-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: none;
+    background: #fce8e8;
+    color: var(--aua-danger);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    padding: 0;
+    align-self: end;
+  }
+  .water-row .remove-btn:hover { background: var(--aua-danger); color: white; }
+  .water-row .wr-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--aua-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 5px;
+  }
+  .water-row .wr-coste {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--aua-blue);
+    background: var(--aua-blue-light);
+    border-radius: 6px;
+    padding: 9px 10px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* WATER ROW — móvil: 2 filas de 2 + fila tipo + boton */
+  @media (max-width: 600px) {
+    .water-row {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "tipo tipo"
+        "cajas btlscaja"
+        "precio coste"
+        "remove remove";
+      gap: 8px;
+    }
+    .water-row .wr-tipo-wrap  { grid-area: tipo; }
+    .water-row .wr-cajas-wrap { grid-area: cajas; }
+    .water-row .wr-btls-wrap  { grid-area: btlscaja; }
+    .water-row .wr-precio-wrap{ grid-area: precio; }
+    .water-row .wr-coste-wrap { grid-area: coste; }
+    .water-row .remove-wrap   { grid-area: remove; display:flex; justify-content:flex-end; }
+    .water-row .remove-btn    { width:100%; border-radius:8px; height:36px; }
+  }
+
+  /* RESULT BOX */
+  .result-box {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 24px;
+    box-shadow: var(--shadow-md);
+  }
+  .result-header {
+    background: linear-gradient(135deg, var(--aua-blue-dark), var(--aua-blue));
+    padding: 24px 28px;
+    color: white;
+  }
+  .result-header h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .result-header p { font-size: 13px; opacity: 0.8; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+  }
+  .result-col {
+    padding: 24px 28px;
+  }
+  .result-col.aua-col {
+    background: var(--aua-blue-light);
+    border-left: 3px solid var(--aua-blue);
+  }
+  .result-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    color: var(--aua-gray);
+  }
+  .result-col.aua-col .result-col-title { color: var(--aua-blue); }
+
+  .result-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--aua-text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .result-col.aua-col .result-number { color: var(--aua-blue); }
+  .result-label { font-size: 13px; color: var(--aua-gray); margin-bottom: 12px; }
+
+  .result-detail {
+    font-size: 13px;
+    color: var(--aua-gray);
+    line-height: 1.8;
+  }
+  .result-detail strong { color: var(--aua-text); font-weight: 600; }
+
+  .saving-banner {
+    background: linear-gradient(90deg, var(--aua-success), #2ecc71);
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .saving-banner .saving-label { font-size: 13px; opacity: 0.9; }
+  .saving-banner .saving-amount { font-size: 26px; font-weight: 700; }
+  .saving-banner .saving-year { font-size: 22px; font-weight: 700; }
+
+  /* CONFIRMATION */
+  .confirm-box {
+    background: linear-gradient(135deg, #f0f9f4, #e8f5e9);
+    border: 2px solid var(--aua-success);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+  }
+  .confirm-icon {
+    width: 64px; height: 64px;
+    background: var(--aua-success);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+    color: white;
+  }
+  .confirm-box h2 { font-size: 22px; font-weight: 700; color: var(--aua-text); margin-bottom: 10px; }
+  .confirm-box p { color: var(--aua-gray); font-size: 15px; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+  .confirm-details {
+    background: white;
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin: 20px 0;
+    text-align: left;
+    font-size: 14px;
+    color: var(--aua-text);
+    line-height: 2;
+  }
+  .confirm-details span { font-weight: 600; color: var(--aua-blue); }
+
+  /* RANGE SLIDER */
+  .range-wrap { position: relative; }
+  input[type=range] {
+    -webkit-appearance: none;
+    padding: 0;
+    border: none;
+    height: 6px;
+    background: var(--aua-blue-light);
+    border-radius: 3px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--aua-blue);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(26,111,196,0.3);
+  }
+  .range-val {
+    display: inline-block;
+    background: var(--aua-blue);
+    color: white;
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 12px;
+  }
+
+  /* INFO CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    background: var(--aua-blue-light);
+    color: var(--aua-blue);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1.5px solid var(--aua-blue-light);
+    margin: 20px 0;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--aua-blue-dark);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 999;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* INFO NOTE */
+  .info-note {
+    background: var(--aua-blue-light);
+    border-left: 3px solid var(--aua-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--aua-blue-dark);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-row.triple { grid-template-columns: 1fr 1fr; }
+    .result-grid { grid-template-columns: 1fr; }
+    .nav-tab { padding: 7px 10px; font-size: 12px; }
+    .hero h1 { font-size: 22px; }
+    .hero { padding: 28px 20px 24px; }
+    .card { padding: 20px 16px; }
+    main { padding: 20px 12px 64px; }
+    .result-col { padding: 18px 16px; }
+    .result-number { font-size: 26px; }
+    .saving-banner { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <svg class="logo-aua-svg" viewBox="0 0 806.4 260" xmlns="http://www.w3.org/2000/svg"><g><g id="Capa_1"><path d="M401,245.6c-67.8,0-122.8-55-122.9-122.8V13.2h26.3v109.6c0,53.3,43.2,96.5,96.5,96.5s96.5-43.2,96.5-96.5h0V13.2h26.3v109.6c0,67.8-55,122.7-122.8,122.8Z"></path><path d="M196.7,245.6h-67.8c-67.8,0-122.8-55-122.8-122.8C6.1,55,61.1,0,128.9,0c67.8,0,122.8,55,122.8,122.8h0v122.8h-26.3v-122.8c0-53.3-43.2-96.5-96.5-96.5S32.4,69.5,32.4,122.8s43.2,96.5,96.5,96.5h67.8v26.3Z"></path><path d="M740.8,245.6h-67.8c-67.8,0-122.8-55-122.8-122.8C550.1,55,605.1,0,672.9,0c67.8,0,122.8,55,122.8,122.8h0v122.8h-26.3v-122.8c0-53.3-43.2-96.5-96.5-96.5s-96.5,43.2-96.5,96.5c0,53.3,43.2,96.5,96.5,96.5h67.8v26.3Z"></path><path d="M128.9,358.2h4.3v5.8c2.3-3.5,5.8-6.4,11.1-6.4s13.8,5.5,13.8,15h0c0,9.6-6.8,15.1-13.8,15.1s-8.8-2.9-11.1-6.1v14.5h-4.3v-37.8ZM153.7,372.7h0c0-6.9-4.7-11.3-10.2-11.3-5.9.2-10.6,5.1-10.5,11.1,0,0,0,0,0,0h0c0,6.8,5.1,11.3,10.4,11.3,5.6,0,10.2-4.1,10.2-11.1Z"></path><path d="M193.5,376.1v-17.9h4.3v16.9c0,5.4,2.9,8.7,8,8.7s8.7-3.6,8.7-9v-16.5h4.2v28.9h-4.2v-5c-2,3.6-5.8,5.7-9.9,5.6-7,0-11.1-4.7-11.1-11.6Z"></path><path d="M256.3,358.2h4.3v7.5c2.1-4.8,6.3-8.3,11.8-8v4.6h-.3c-6.3,0-11.5,4.5-11.5,13.2v11.5h-4.3v-28.9Z"></path><path d="M318.4,384c3.5,0,6.8-1.5,9.1-4.1l2.7,2.4c-2.9,3.5-7.3,5.5-11.9,5.4-7.9,0-14.4-6.1-14.4-15.1s5.9-15.1,13.9-15.1,13.5,6.8,13.5,15.3v1.5h-23c.6,6.1,5.1,9.6,10.2,9.6ZM326.8,371c-.5-5.2-3.5-9.7-9.2-9.7s-8.8,4.1-9.4,9.7h18.6Z"></path><path d="M408.9,358.2h4.6l7.6,23.2,7.8-23.3h3.6l7.8,23.3,7.6-23.2h4.5l-10.1,29.1h-3.8l-7.8-22.8-7.8,22.8h-3.8l-10.1-29.1Z"></path><path d="M484,378.7h0c0-6.3,5-9.5,12.4-9.5,3,0,6,.4,8.8,1.2v-.9c0-5.1-3.1-7.8-8.5-7.8-3,0-6,.7-8.8,2.1l-1.3-3.5c3.3-1.6,6.9-2.5,10.5-2.5,4.1,0,7.3,1.1,9.3,3.2s3,4.8,3,8.5v17.7h-4.2v-4.3c-2.5,3.2-6.3,5-10.4,4.9-5.4,0-10.8-3.1-10.8-9ZM505.2,376.5v-2.7c-2.7-.8-5.6-1.2-8.4-1.2-5.4,0-8.4,2.4-8.4,5.8h0c0,3.8,3.4,5.9,7.3,5.9,5.4,0,9.6-3.2,9.6-7.8h0Z"></path><path d="M547.7,379.5v-17.5h-4v-3.8h4v-8.7h4.3v8.7h9.2v3.8h-9.2v16.9c0,3.5,2,4.8,4.9,4.8,1.5,0,2.9-.3,4.2-1v3.7c-1.6.8-3.4,1.3-5.2,1.2-4.6,0-8.1-2.3-8.1-8.1Z"></path><path d="M608.6,384c3.5,0,6.8-1.5,9.1-4.1l2.7,2.4c-2.9,3.5-7.3,5.5-11.9,5.4-7.9,0-14.4-6.1-14.4-15.1s5.9-15.1,13.9-15.1,13.5,6.8,13.5,15.3v1.5h-23c.6,6.1,5.1,9.6,10.2,9.6ZM617,371c-.5-5.2-3.5-9.7-9.2-9.7s-8.8,4.1-9.4,9.7h18.6Z"></path><path d="M656.9,358.2h4.3v7.5c2.1-4.8,6.3-8.3,11.8-8v4.6h-.3c-6.3,0-11.5,4.5-11.5,13.2v11.5h-4.3v-28.9Z"></path></g></g></svg>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPanel('encuesta')">📋 Encuesta</button>
+    <button class="nav-tab" onclick="showPanel('rentabilidad')">💰 Estudio</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== PANEL ENCUESTA ==================== -->
+  <div id="panel-encuesta" class="panel active">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-badge">🌿 Encuesta de sostenibilidad · HORECA</div>
+      <h1>¿Cómo de sostenible es<br>tu establecimiento?</h1>
+      <p>Responde esta breve encuesta anónima sobre sostenibilidad y consumo. Al final podrás ver un diagnóstico personalizado gratuito para tu negocio.</p>
+    </div>
+
+    <!-- PROGRESO -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="step-label">Paso 1 de 4 · Sostenibilidad</span>
+        <span id="step-pct">25%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:25%"></div></div>
+    </div>
+
+    <!-- STEP 1: SOSTENIBILIDAD — primero, sin mencionar AUA -->
+    <div id="step1" class="step-panel">
+      <div class="card">
+        <div class="card-title"><div class="step-badge" style="background:#27ae60">🌿</div> Sostenibilidad en tu negocio</div>
+
+        <div style="background:linear-gradient(90deg,#e8f5e9,#f0fdf4);border-left:3px solid #27ae60;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#1a5c35;display:flex;align-items:center;gap:10px">
+          <span style="font-size:18px">🔒</span>
+          <span><strong>Encuesta 100% anónima.</strong> No se solicitan datos personales. Solo queremos conocer el nivel de compromiso ambiental del sector hostelero.</span>
+        </div>
+
+        <label>🌍 ¿Cómo describirías la relación de tu negocio con el medio ambiente?</label>
+        <div class="option-group" id="s1_politica">
+          <div class="option-btn" onclick="selectOption(this,'s1_politica')">Somos muy conscientes y actuamos</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_politica')">Queremos mejorar pero no sabemos por dónde</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_politica')">Le damos importancia pero aún no hemos cambiado nada</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_politica')">Todavía no lo hemos pensado</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>🗑️ ¿Qué tipo de residuos genera más tu negocio?</label>
+        <div class="option-group" id="s1_residuos">
+          <div class="option-btn multi" onclick="toggleMulti(this)">🍾 Botellas de plástico</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">🥡 Envases de un solo uso</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">🍽️ Restos de comida</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">📦 Embalajes y cartón</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">No lo tenemos controlado</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>♻️ ¿Qué medidas ecológicas tenéis ya en marcha? (puedes marcar varios)</label>
+        <div class="option-group" id="s1_acciones">
+          <div class="option-btn multi" onclick="toggleMulti(this)">🌿 Reciclaje separado</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">💡 Luces LED o eficiencia energética</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">🥗 Productos de proximidad o km 0</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">🚰 Reducción de plásticos</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">🍃 Carta o menú vegetal</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Ninguna todavía</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>💬 ¿Tus clientes te hablan del impacto ambiental de tu negocio?</label>
+        <div class="option-group" id="s1_presion_clientes">
+          <div class="option-btn" onclick="selectOption(this,'s1_presion_clientes')">Sí, lo valoran mucho</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_presion_clientes')">Alguna vez lo comentan</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_presion_clientes')">Casi nunca</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_presion_clientes')">No lo han mencionado</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>🌱 ¿Os gustaría poder presumir de ser un negocio más sostenible?</label>
+        <div class="option-group" id="s1_comunicar">
+          <div class="option-btn" onclick="selectOption(this,'s1_comunicar')">Sí, sería un orgullo y nos diferenciaría</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_comunicar')">Sí, si el cambio es sencillo y accesible</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_comunicar')">No lo hemos pensado</div>
+          <div class="option-btn" onclick="selectOption(this,'s1_comunicar')">No es algo que nos preocupe ahora</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="nextStep(1)">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: TU NEGOCIO -->
+    <div id="step2" class="step-panel" style="display:none">
+      <div class="card">
+        <div class="card-title"><div class="step-badge">2</div> Tu negocio</div>
+
+        <div class="form-row">
+          <div>
+            <label>Tipo de establecimiento</label>
+            <select id="s1_tipo">
+              <option value="">Selecciona...</option>
+              <option>Restaurante</option>
+              <option>Hotel</option>
+              <option>Cafetería / Bar</option>
+              <option>Catering</option>
+              <option>Restaurante de hotel</option>
+              <option>Otro HORECA</option>
+            </select>
+          </div>
+          <div>
+            <label>Provincia</label>
+            <input type="text" id="s1_localidad" placeholder="ej: Sevilla, Madrid...">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Aforo aproximado</label>
+            <select id="s1_aforo">
+              <option value="">Selecciona...</option>
+              <option>Menos de 30 comensales</option>
+              <option>30 – 80 comensales</option>
+              <option>80 – 150 comensales</option>
+              <option>Más de 150 comensales</option>
+            </select>
+          </div>
+          <div>
+            <label>Servicios que realizáis</label>
+            <select id="s1_servicio">
+              <option value="">Selecciona...</option>
+              <option>Solo mediodía</option>
+              <option>Solo noche</option>
+              <option>Mediodía y noche</option>
+              <option>Todo el día</option>
+              <option>Solo desayunos/cafetería</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Cuántos servicios de mesa realizáis al día aproximadamente?</label>
+        <div class="option-group" id="s2_servicios">
+          <div class="option-btn" onclick="selectOption(this,'s2_servicios')">Menos de 30</div>
+          <div class="option-btn" onclick="selectOption(this,'s2_servicios')">30 – 80</div>
+          <div class="option-btn" onclick="selectOption(this,'s2_servicios')">80 – 150</div>
+          <div class="option-btn" onclick="selectOption(this,'s2_servicios')">Más de 150</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Cuántos días a la semana estáis abiertos?</label>
+        <div class="option-group" id="s2_dias">
+          <div class="option-btn" onclick="selectOption(this,'s2_dias')">3 – 4 días</div>
+          <div class="option-btn" onclick="selectOption(this,'s2_dias')">5 días</div>
+          <div class="option-btn" onclick="selectOption(this,'s2_dias')">6 días</div>
+          <div class="option-btn" onclick="selectOption(this,'s2_dias')">7 días</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prevStep(2)">← Atrás</button>
+        <button class="btn btn-primary" onclick="nextStep(2)">Continuar →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: CONSUMO Y GESTIÓN DEL AGUA -->
+    <div id="step3" class="step-panel" style="display:none">
+      <div class="card">
+        <div class="card-title"><div class="step-badge">3</div> Consumo y gestión del agua</div>
+
+        <label>¿Qué agua ofrecéis actualmente a vuestros clientes?</label>
+        <div class="option-group" id="s3_agua_actual">
+          <div class="option-btn" onclick="selectOption(this,'s3_agua_actual')">Agua embotellada en plástico</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_agua_actual')">Agua embotellada en vidrio</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_agua_actual')">Agua del grifo directamente</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_agua_actual')">Sistema de filtrado propio</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_agua_actual')">No servimos agua</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Ofrecéis agua con gas?</label>
+        <div class="option-group" id="s3_gas">
+          <div class="option-btn" onclick="selectOption(this,'s3_gas')">Sí, habitualmente</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gas')">Solo si el cliente la pide</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gas')">No</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Con qué frecuencia hacéis pedidos de agua embotellada?</label>
+        <div class="option-group" id="s3_frecuencia">
+          <div class="option-btn" onclick="selectOption(this,'s3_frecuencia')">Varias veces por semana</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_frecuencia')">Una vez a la semana</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_frecuencia')">Cada dos semanas</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_frecuencia')">Mensual o menos</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_frecuencia')">No compramos agua embotellada</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Cuánto espacio ocupa el almacenaje de agua en vuestro local?</label>
+        <div class="option-group" id="s3_almacen">
+          <div class="option-btn" onclick="selectOption(this,'s3_almacen')">Es un problema real de espacio</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_almacen')">Ocupa bastante, lo gestionamos</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_almacen')">Poco, no es un problema</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_almacen')">No almacenamos agua</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Cuánto estimáis que gastáis en agua al mes? (botellas + logística)</label>
+        <div class="option-group" id="s3_gasto">
+          <div class="option-btn" onclick="selectOption(this,'s3_gasto')">Menos de 100€</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gasto')">100 – 300€</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gasto')">300 – 600€</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gasto')">600 – 1.000€</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gasto')">Más de 1.000€</div>
+          <div class="option-btn" onclick="selectOption(this,'s3_gasto')">No lo tenemos controlado</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>¿Cuáles son los principales inconvenientes del sistema actual? (puedes marcar varios)</label>
+        <div class="option-group" id="s3_problemas">
+          <div class="option-btn multi" onclick="toggleMulti(this)">Coste elevado</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Gestión de almacén</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Generación de residuos</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Dependencia de proveedor</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Calidad variable del agua</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Imagen poco sostenible</div>
+          <div class="option-btn multi" onclick="toggleMulti(this)">Ninguno, estamos conformes</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prevStep(3)">← Atrás</button>
+        <button class="btn btn-primary" onclick="nextStep(3)">Quiero ver mi diagnóstico →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: DIAGNÓSTICO + CITA (aquí aparece AUA por primera vez) -->
+    <div id="step4" class="step-panel" style="display:none">
+
+      <!-- Diagnóstico personalizado -->
+      <div class="card" style="border-top:3px solid var(--aua-blue)">
+        <div class="card-title"><div class="step-badge">📊</div> Tu diagnóstico</div>
+        <div id="diagnostico-result" style="font-size:14px;line-height:2;color:var(--aua-text)"></div>
+      </div>
+
+      <!-- Aquí SÍ se presenta AUA como solución -->
+      <div class="card" style="background:linear-gradient(135deg,#f0f7ff,#e8f2fc);border:1.5px solid var(--aua-blue)">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+          <svg style="height:36px;width:auto" viewBox="0 0 806.4 400" xmlns="http://www.w3.org/2000/svg"><g><path d="M401,245.6c-67.8,0-122.8-55-122.9-122.8V13.2h26.3v109.6c0,53.3,43.2,96.5,96.5,96.5s96.5-43.2,96.5-96.5h0V13.2h26.3v109.6c0,67.8-55,122.7-122.8,122.8Z" fill="#1a6fc4"></path><path d="M196.7,245.6h-67.8c-67.8,0-122.8-55-122.8-122.8C6.1,55,61.1,0,128.9,0c67.8,0,122.8,55,122.8,122.8h0v122.8h-26.3v-122.8c0-53.3-43.2-96.5-96.5-96.5S32.4,69.5,32.4,122.8s43.2,96.5,96.5,96.5h67.8v26.3Z" fill="#1a6fc4"></path><path d="M740.8,245.6h-67.8c-67.8,0-122.8-55-122.8-122.8C550.1,55,605.1,0,672.9,0c67.8,0,122.8,55,122.8,122.8h0v122.8h-26.3v-122.8c0-53.3-43.2-96.5-96.5-96.5s-96.5,43.2-96.5,96.5c0,53.3,43.2,96.5,96.5,96.5h67.8v26.3Z" fill="#1a6fc4"></path></g></svg>
+          <div>
+            <div style="font-size:16px;font-weight:700;color:var(--aua-blue)">Existe una solución</div>
+            <div style="font-size:12px;color:var(--aua-gray)">pure water · +sostenible</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--aua-text);line-height:1.7;margin-bottom:14px">
+          <strong>AUA Pure Water</strong> es un sistema de ultrafiltración del agua de red que la sirve directamente en botellas de vidrio reutilizables, eliminando por completo el plástico de un solo uso y reduciendo el coste de agua hasta un 70%.
+        </p>
+        <div class="chips">
+          <div class="chip">💧 Agua de máxima calidad</div>
+          <div class="chip">🌿 Cero plástico</div>
+          <div class="chip">💰 Cuota fija mensual</div>
+          <div class="chip">⚡ Instalación en 1-2h</div>
+          <div class="chip">🔧 Servicio técnico 24/365</div>
+        </div>
+      </div>
+
+      <!-- Cita -->
+      <div class="card">
+        <div class="card-title"><div class="step-badge" style="background:var(--aua-success)">📅</div> Solicitar diagnóstico presencial gratuito</div>
+        <p style="font-size:14px;color:var(--aua-gray);margin-bottom:16px;line-height:1.6">Un especialista AUA visitará tu establecimiento sin compromiso, te traerá muestras del equipo y calculará el ahorro real para tu negocio.</p>
+
+        <label>Elige una fecha</label>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:13px" onclick="changeMonth(-1)">‹</button>
+          <span id="cal-month" style="font-weight:600;font-size:15px;flex:1;text-align:center"></span>
+          <button class="btn btn-secondary" style="padding:6px 12px;font-size:13px" onclick="changeMonth(1)">›</button>
+        </div>
+        <div class="calendar-grid" id="cal-grid"></div>
+
+        <hr class="divider">
+
+        <label>Horario preferido</label>
+        <div class="time-slots" id="time-slots">
+          <div class="time-slot" onclick="selectTime(this)">09:00</div>
+          <div class="time-slot" onclick="selectTime(this)">10:00</div>
+          <div class="time-slot" onclick="selectTime(this)">11:00</div>
+          <div class="time-slot" onclick="selectTime(this)">12:00</div>
+          <div class="time-slot" onclick="selectTime(this)">16:00</div>
+          <div class="time-slot" onclick="selectTime(this)">17:00</div>
+          <div class="time-slot" onclick="selectTime(this)">18:00</div>
+          <div class="time-slot" onclick="selectTime(this)">19:00</div>
+        </div>
+
+        <hr class="divider">
+
+        <label>Modalidad</label>
+        <div class="option-group" id="s4_modalidad">
+          <div class="option-btn" onclick="selectOption(this,'s4_modalidad')">📍 Visita en el local</div>
+          <div class="option-btn" onclick="selectOption(this,'s4_modalidad')">📹 Videollamada</div>
+          <div class="option-btn" onclick="selectOption(this,'s4_modalidad')">📞 Llamada telefónica</div>
+        </div>
+      </div>
+
+      <!-- Datos de contacto opcionales -->
+      <div class="card" style="border-top:3px solid var(--aua-blue)">
+        <div class="card-title"><div class="step-badge" style="background:#6b7a8d">📬</div> Datos de contacto <span style="font-size:12px;font-weight:400;color:var(--aua-gray)">(para confirmar la cita)</span></div>
+        <div style="background:#fff8e1;border-left:3px solid #f0a500;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#7a5200">
+          <strong>Solo si quieres que te llamemos.</strong> Opcional. La encuesta permanece anónima.
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Nombre <span style="font-weight:400;color:var(--aua-gray)">(opcional)</span></label>
+            <input type="text" id="s1_responsable" placeholder="Tu nombre">
+          </div>
+          <div>
+            <label>Establecimiento <span style="font-weight:400;color:var(--aua-gray)">(opcional)</span></label>
+            <input type="text" id="s1_nombre" placeholder="Nombre del local">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Teléfono <span style="font-weight:400;color:var(--aua-gray)">(recomendado)</span></label>
+            <input type="tel" id="s1_tel" placeholder="+34 600 000 000">
+          </div>
+          <div>
+            <label>Email <span style="font-weight:400;color:var(--aua-gray)">(opcional)</span></label>
+            <input type="email" id="s1_email" placeholder="correo@negocio.com">
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="prevStep(4)">← Atrás</button>
+        <button class="btn btn-success" onclick="submitForm()">✓ Solicitar diagnóstico</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Confirmación -->
+    <div id="step5" class="step-panel" style="display:none">
+      <div class="card">
+        <div class="confirm-box">
+          <div class="confirm-icon">✓</div>
+          <h2>¡Solicitud enviada!</h2>
+          <p>Nuestro equipo se pondrá en contacto contigo para confirmar todos los detalles del diagnóstico.</p>
+          <div class="confirm-details" id="confirm-details"></div>
+          <p style="font-size:13px;color:var(--aua-gray)">¿Prefieres llamarnos tú? <strong style="color:var(--aua-blue)">663 989 179</strong></p>
+          <div class="chips" style="justify-content:center;margin-top:16px">
+            <div class="chip">🌿 Sostenible</div>
+            <div class="chip">💧 Máxima calidad</div>
+            <div class="chip">✅ Sin compromiso</div>
+            <div class="chip">⚡ Instalación en 1-2h</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-secondary" onclick="goToRentabilidad()">Calcular mi ahorro →</button>
+        <button class="btn btn-primary" onclick="resetForm()">Nueva consulta</button>
+      </div>
+    </div>
+
+  </div><!-- /panel encuesta -->
+
+
+  <!-- ==================== PANEL RENTABILIDAD ==================== -->
+  <div id="panel-rentabilidad" class="panel">
+
+    <div class="hero">
+      <div class="hero-badge">Calculadora de ahorro real</div>
+      <h1>¿Cuánto gastas realmente<br>en agua embotellada?</h1>
+      <p>Introduce tus datos de consumo semanal y calcula al instante el coste mensual y anual, y lo que ahorrarías con AUA Pure Water.</p>
+    </div>
+
+    <!-- DATOS APERTURA -->
+    <div class="card">
+      <div class="card-title">🗓️ Datos de apertura</div>
+      <div class="form-row">
+        <div>
+          <label>Días que abrís a la semana</label>
+          <select id="rent_dias" onchange="calcLive()">
+            <option value="3">3 días</option>
+            <option value="4">4 días</option>
+            <option value="5" selected>5 días</option>
+            <option value="6">6 días</option>
+            <option value="7">7 días</option>
+          </select>
+        </div>
+        <div>
+          <label>Semanas al mes (media)</label>
+          <select id="rent_semanas" onchange="calcLive()">
+            <option value="4" selected>4 semanas</option>
+            <option value="4.3">4,3 semanas (media real)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIPOS DE AGUA -->
+    <div class="card">
+      <div class="card-title">💧 Agua que compráis actualmente</div>
+      <p style="font-size:13px;color:var(--aua-gray);margin-bottom:16px">Añade cada tipo de agua que compras. El coste mensual se calcula automáticamente.</p>
+      <div class="water-rows" id="water-rows"></div>
+      <button class="btn btn-secondary" style="margin-top:14px;font-size:13px" onclick="addWaterRow()">+ Añadir tipo de agua</button>
+    </div>
+
+    <!-- CUOTA AUA -->
+    <div class="card">
+      <div class="card-title">⚡ Servicio AUA Pure Water</div>
+      <div class="form-row">
+        <div>
+          <label>Cuota mensual AUA (€ + IVA)</label>
+          <input type="number" id="rent_cuota" placeholder="ej: 150" min="0" oninput="calcLive()">
+        </div>
+        <div>
+          <label>Nº de equipos</label>
+          <select id="rent_equipos" onchange="calcLive()">
+            <option value="1">1 equipo</option>
+            <option value="2">2 equipos</option>
+            <option value="3">3 equipos</option>
+            <option value="4">4 equipos</option>
+          </select>
+        </div>
+      </div>
+      <div class="info-note">
+        Incluye instalación, mantenimiento 24/365, consumibles, botellas de vidrio reutilizables y soporte técnico. Sin sorpresas. Contrato 60 meses prorrogable.
+      </div>
+    </div>
+
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-primary" style="padding:14px 36px;font-size:15px" onclick="calcRentabilidad()">📊 Ver estudio completo</button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="result-section" style="display:none">
+
+      <!-- RESUMEN CONSUMO -->
+      <div class="card" style="margin-top:24px">
+        <div class="card-title">📦 Tu consumo semanal y mensual</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:4px" id="res-consumo-grid"></div>
+      </div>
+
+      <!-- COMPARATIVA -->
+      <div class="result-box">
+        <div class="result-header">
+          <h3>Comparativa de costes</h3>
+          <p>Basado en tu consumo real</p>
+        </div>
+        <div class="result-grid">
+          <div class="result-col">
+            <div class="result-col-title">🧴 Situación actual</div>
+            <div class="result-number" id="res-actual-mes">—</div>
+            <div class="result-label">coste mensual agua</div>
+            <hr style="border:none;border-top:1px solid #eee;margin:10px 0">
+            <div class="result-number" style="font-size:22px" id="res-actual-anual">—</div>
+            <div class="result-label">coste anual agua</div>
+            <div class="result-detail" id="res-actual-detail" style="margin-top:10px"></div>
+          </div>
+          <div class="result-col aua-col">
+            <div class="result-col-title">💧 Con AUA Pure Water</div>
+            <div class="result-number" id="res-aua-mes">—</div>
+            <div class="result-label">cuota mensual (todo incluido)</div>
+            <hr style="border:none;border-top:1px solid #c5ddf5;margin:10px 0">
+            <div class="result-number" style="font-size:22px" id="res-aua-anual">—</div>
+            <div class="result-label">cuota anual</div>
+            <div class="result-detail" id="res-aua-detail" style="margin-top:10px"></div>
+          </div>
+        </div>
+        <div class="saving-banner">
+          <div>
+            <div class="saving-label">💰 Ahorro mensual estimado</div>
+            <div class="saving-amount" id="res-ahorro-mes">—</div>
+          </div>
+          <div style="text-align:right">
+            <div class="saving-label">Ahorro anual estimado</div>
+            <div class="saving-year" id="res-ahorro-anual">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COSTES OCULTOS -->
+      <div class="card" style="border-left:4px solid #f0a500;background:linear-gradient(90deg,#fffbf0,#fff)">
+        <div class="card-title" style="color:#7a5200">⚠️ Costes ocultos no incluidos en este cálculo</div>
+        <p style="font-size:13px;color:#7a5200;line-height:1.8;margin-bottom:0">
+          Este estudio solo refleja el coste directo del agua embotellada. En la práctica, el coste real es <strong>significativamente mayor</strong> si tienes en cuenta:
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;font-size:13px;color:#5a4000">
+          <div style="background:#fff8e1;border-radius:8px;padding:10px 12px">🧑‍🍳 <strong>Personal:</strong> tiempo dedicado a recibir pedidos, mover y colocar cajas</div>
+          <div style="background:#fff8e1;border-radius:8px;padding:10px 12px">❄️ <strong>Cámara frigorífica:</strong> coste energético de mantener agua embotellada fría</div>
+          <div style="background:#fff8e1;border-radius:8px;padding:10px 12px">📦 <strong>Almacenaje:</strong> m² de local ocupados por stock de cajas de agua</div>
+          <div style="background:#fff8e1;border-radius:8px;padding:10px 12px">🚚 <strong>Logística:</strong> costes de transporte, urgencias y gestión de proveedor</div>
+          <div style="background:#fff8e1;border-radius:8px;padding:10px 12px">♻️ <strong>Residuos:</strong> gestión y retirada de envases y cartones</div>
+          <div style="background:#fff8e1;border-radius:8px;padding:10px 12px">🖼️ <strong>Imagen:</strong> impacto negativo del plástico en la percepción del cliente</div>
+        </div>
+        <div class="info-note" style="margin-top:14px;background:#fff8e1;border-color:#f0a500;color:#7a5200">
+          Teniendo en cuenta todos estos factores, el ahorro real con AUA puede ser <strong>entre 2 y 4 veces superior</strong> al reflejado aquí.
+        </div>
+      </div>
+
+      <!-- IMPACTO AMBIENTAL -->
+      <div class="card">
+        <div class="card-title">🌿 Impacto ambiental anual</div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+          <div style="text-align:center;min-width:100px">
+            <div style="font-size:30px;font-weight:700;color:var(--aua-blue)" id="res-btl-year">—</div>
+            <div style="font-size:12px;color:var(--aua-gray)">botellas plástico<br>evitadas/año</div>
+          </div>
+          <div style="text-align:center;min-width:100px">
+            <div style="font-size:30px;font-weight:700;color:var(--aua-success)" id="res-co2">—</div>
+            <div style="font-size:12px;color:var(--aua-gray)">kg CO₂<br>evitados/año</div>
+          </div>
+          <div style="text-align:center;min-width:100px">
+            <div style="font-size:30px;font-weight:700;color:#e67e22" id="res-cajas-year">—</div>
+            <div style="font-size:12px;color:var(--aua-gray)">cajas eliminadas<br>de almacén/año</div>
+          </div>
+          <div style="text-align:center;min-width:100px">
+            <div style="font-size:30px;font-weight:700;color:#9b59b6" id="res-btl-dia">—</div>
+            <div style="font-size:12px;color:var(--aua-gray)">botellas/día<br>de media</div>
+          </div>
+        </div>
+        <div class="info-note" style="margin-top:16px">
+          🌍 Con botellas de vidrio reutilizables AUA contribuyes a los objetivos europeos de reducción de plásticos de un solo uso y refuerzas la imagen sostenible de tu establecimiento ante tus clientes.
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="card" style="text-align:center;background:linear-gradient(135deg,#f0f7ff,#e8f2fc);border:1.5px solid var(--aua-blue)">
+        <div style="font-size:18px;font-weight:700;color:var(--aua-blue);margin-bottom:8px">¿Quieres un estudio personalizado para tu local?</div>
+        <p style="font-size:14px;color:var(--aua-gray);margin-bottom:16px">Un especialista AUA visitará tu establecimiento, comprobará la calidad de tu agua y te hará una propuesta a medida sin compromiso.</p>
+        <div class="btn-row" style="justify-content:center;margin-top:0">
+          <button class="btn btn-primary" onclick="showPanel('encuesta')">📋 Solicitar visita gratuita</button>
+          <button class="btn btn-secondary" onclick="window.print()">🖨️ Imprimir informe</button>
+        </div>
+      </div>
+
+    </div><!-- /result-section -->
+  </div><!-- /panel rentabilidad -->
+
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== NAVIGATION =====================
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  if(name === 'encuesta') tabs[0].classList.add('active');
+  else tabs[1].classList.add('active');
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===================== OPTION BUTTONS =====================
+function selectOption(el, group) {
+  document.querySelectorAll('#' + group + ' .option-btn:not(.multi)').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function toggleMulti(el) {
+  el.classList.toggle('selected');
+}
+
+// ===================== STEPS =====================
+let currentStep = 1;
+const stepLabels = ['','Sostenibilidad','Tu negocio','Consumo de agua','Tu diagnóstico'];
+
+function updateProgress(step) {
+  const pct = Math.round((step/4)*100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('step-pct').textContent = pct + '%';
+  document.getElementById('step-label').textContent = 'Paso ' + step + ' de 4 · ' + (stepLabels[step] || '');
+}
+
+function showStep(n) {
+  document.querySelectorAll('.step-panel').forEach(p => p.style.display = 'none');
+  const el = document.getElementById('step' + n);
+  if(el) { el.style.display = 'block'; el.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+
+function nextStep(from) {
+  if(from === 2) {
+    if(!document.getElementById('s1_tipo').value) { showToast('⚠️ Selecciona el tipo de establecimiento'); return; }
+  }
+  currentStep = from + 1;
+  updateProgress(Math.min(currentStep, 4));
+  if(currentStep === 4) generarDiagnostico();
+  showStep(currentStep);
+}
+function prevStep(from) {
+  currentStep = from - 1;
+  updateProgress(currentStep);
+  showStep(currentStep);
+}
+
+function generarDiagnostico() {
+  const tipo = document.getElementById('s1_tipo').value || 'Tu establecimiento';
+  const agua = document.querySelector('#s3_agua_actual .selected');
+  const gasto = document.querySelector('#s3_gasto .selected');
+  const politica = document.querySelector('#s1_politica .selected');
+  const problemas = [...document.querySelectorAll('#s3_problemas .selected')].map(b => b.textContent);
+  const botellas = document.querySelector('#s1_botellas .selected');
+
+  let html = `<strong>Tipo:</strong> ${tipo}<br>`;
+  if(agua) html += `<strong>Agua actual:</strong> ${agua.textContent}<br>`;
+  if(gasto) html += `<strong>Gasto estimado:</strong> ${gasto.textContent}/mes<br>`;
+  if(botellas) html += `<strong>Plástico generado:</strong> ${botellas.textContent} botellas/mes<br>`;
+  if(politica) html += `<strong>Sostenibilidad:</strong> ${politica.textContent}<br>`;
+  if(problemas.length) html += `<strong>Puntos de mejora detectados:</strong> ${problemas.join(', ')}<br>`;
+
+  // Insight personalizado
+  let insight = '';
+  if(agua && agua.textContent.includes('plástico')) {
+    insight = '⚠️ Usáis botellas de plástico de un solo uso. Esto genera residuos evitables y un coste recurrente sin límite.';
+  } else if(agua && agua.textContent.includes('grifo')) {
+    insight = '✅ Ya servís agua del grifo. Un sistema de ultrafiltración mejoraría el sabor, la presentación y la percepción de calidad del cliente.';
+  } else if(agua && agua.textContent.includes('filtrado')) {
+    insight = '💡 Ya tenéis un sistema de filtrado. Podría ser interesante comparar calidad, coste y servicio con las últimas soluciones del mercado.';
+  }
+  if(insight) html += `<div class="info-note" style="margin-top:12px">${insight}</div>`;
+
+  document.getElementById('diagnostico-result').innerHTML = html;
+}
+
+// ===================== CALENDAR =====================
+let calDate = new Date();
+calDate.setDate(1);
+let selectedDate = null;
+let selectedTime = null;
+
+function renderCalendar() {
+  const grid = document.getElementById('cal-grid');
+  const today = new Date();
+  const year = calDate.getFullYear();
+  const month = calDate.getMonth();
+  const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('cal-month').textContent = months[month] + ' ' + year;
+  const days = ['L','M','X','J','V','S','D'];
+  const firstDay = new Date(year, month, 1).getDay();
+  const offset = (firstDay === 0) ? 6 : firstDay - 1;
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+
+  let html = days.map(d => `<div class="cal-day-name">${d}</div>`).join('');
+  for(let i=0; i<offset; i++) html += '<div class="cal-day empty"></div>';
+  for(let d=1; d<=daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const dayOfWeek = date.getDay();
+    const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+    const isToday = date.toDateString() === today.toDateString();
+    const isSel = selectedDate && date.toDateString() === selectedDate.toDateString();
+    let cls = 'cal-day';
+    if(isPast || isWeekend) cls += ' past';
+    if(isToday) cls += ' today';
+    if(isSel) cls += ' selected';
+    const clickable = (!isPast && !isWeekend) ? `onclick="selectCalDay(${year},${month},${d})"` : '';
+    html += `<div class="${cls}" ${clickable}>${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function changeMonth(dir) {
+  calDate.setMonth(calDate.getMonth() + dir);
+  renderCalendar();
+}
+function selectCalDay(y, m, d) {
+  selectedDate = new Date(y, m, d);
+  renderCalendar();
+}
+function selectTime(el) {
+  document.querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = el.textContent;
+}
+
+// ===================== SUBMIT =====================
+function submitForm() {
+  if(!selectedDate) { showToast('⚠️ Selecciona una fecha en el calendario'); return; }
+  if(!selectedTime) { showToast('⚠️ Selecciona una hora'); return; }
+  const modalidad = document.querySelector('#s4_modalidad .selected');
+  if(!modalidad) { showToast('⚠️ Selecciona la modalidad de presentación'); return; }
+
+  const nombre = document.getElementById('s1_nombre').value || '—';
+  const responsable = document.getElementById('s1_responsable').value || '—';
+  const tel = document.getElementById('s1_tel').value || '—';
+  const email = document.getElementById('s1_email').value || '—';
+  const mods = {'📍 Visita en el local':'Visita presencial','📹 Videollamada':'Videollamada','📞 Llamada telefónica':'Llamada'};
+  const mod = mods[modalidad.textContent] || modalidad.textContent;
+  const dateStr = selectedDate.toLocaleDateString('es-ES', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  document.getElementById('confirm-details').innerHTML = `
+    <strong>Establecimiento:</strong> <span>${nombre}</span><br>
+    <strong>Responsable:</strong> <span>${responsable}</span><br>
+    <strong>Contacto:</strong> <span>${tel} · ${email}</span><br>
+    <strong>Fecha:</strong> <span>${dateStr} a las ${selectedTime}h</span><br>
+    <strong>Modalidad:</strong> <span>${mod}</span>
+  `;
+
+  currentStep = 5;
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('step-pct').textContent = '100%';
+  document.getElementById('step-label').textContent = '¡Solicitud enviada!';
+  showStep(5);
+}
+
+function resetForm() {
+  currentStep = 1;
+  updateProgress(1);
+  showStep(1);
+  document.querySelectorAll('input, select, textarea').forEach(el => { if(el.type !== 'range') el.value = ''; });
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  selectedDate = null; selectedTime = null;
+  renderCalendar();
+}
+
+function goToRentabilidad() {
+  showPanel('rentabilidad');
+}
+
+// ===================== RENTABILIDAD =====================
+let waterRows = [];
+let rowId = 0;
+
+function addWaterRow() {
+  const id = rowId++;
+  waterRows.push(id);
+  const container = document.getElementById('water-rows');
+  const div = document.createElement('div');
+  div.className = 'water-row';
+  div.id = 'wr-' + id;
+  div.innerHTML = `
+    <div class="wr-field wr-tipo-wrap">
+      <label>Tipo de agua</label>
+      <select class="wr-tipo" onchange="updateRowCost(${id});calcLive()">
+        <option>Sin gas 0.33L</option>
+        <option>Sin gas 0.5L</option>
+        <option selected>Sin gas 0.75L</option>
+        <option>Sin gas 1L</option>
+        <option>Sin gas 1.5L</option>
+        <option>Con gas 0.5L</option>
+        <option>Con gas 0.75L</option>
+        <option>Con gas 1L</option>
+        <option>Vidrio 0.5L</option>
+        <option>Vidrio 0.75L</option>
+        <option>Otro</option>
+      </select>
+    </div>
+    <div class="wr-field wr-cajas-wrap">
+      <label>Cajas/semana</label>
+      <input type="number" class="wr-cajas" value="5" min="0" step="0.5" oninput="updateRowCost(${id});calcLive()">
+    </div>
+    <div class="wr-field wr-btls-wrap">
+      <label>Btl/caja</label>
+      <input type="number" class="wr-btlscaja" value="12" min="1" oninput="updateRowCost(${id});calcLive()">
+    </div>
+    <div class="wr-field wr-precio-wrap">
+      <label>€/botella</label>
+      <input type="number" class="wr-precio" value="0.55" min="0" step="0.01" oninput="updateRowCost(${id});calcLive()">
+    </div>
+    <div class="wr-field wr-coste-wrap">
+      <label>Coste/mes</label>
+      <div class="wr-coste" id="wr-coste-${id}">—</div>
+    </div>
+    <div class="remove-wrap">
+      <button class="remove-btn" onclick="removeWaterRow(${id})" title="Eliminar">✕</button>
+    </div>
+  `;
+  container.appendChild(div);
+  updateRowCost(id);
+  calcLive();
+}
+
+function updateRowCost(id) {
+  const row = document.getElementById('wr-' + id);
+  if(!row) return;
+  const cajas = parseFloat(row.querySelector('.wr-cajas').value) || 0;
+  const btls  = parseFloat(row.querySelector('.wr-btlscaja').value) || 0;
+  const precio = parseFloat(row.querySelector('.wr-precio').value) || 0;
+  const semanas = parseFloat(document.getElementById('rent_semanas').value) || 4;
+  const costeMes = cajas * btls * precio * semanas;
+  const el = document.getElementById('wr-coste-' + id);
+  if(el) el.textContent = costeMes.toFixed(2) + '€';
+}
+
+function removeWaterRow(id) {
+  const el = document.getElementById('wr-' + id);
+  if(el) el.remove();
+  waterRows = waterRows.filter(i => i !== id);
+  calcLive();
+}
+
+function calcLive() {
+  // solo actualiza el banner previo si ya está visible
+  if(document.getElementById('result-section').style.display !== 'none') calcRentabilidad(true);
+}
+
+function calcRentabilidad(silent) {
+  const rows = document.querySelectorAll('.water-row');
+  if(rows.length === 0) { if(!silent) showToast('⚠️ Añade al menos un tipo de agua'); return; }
+  const cuotaAUA = parseFloat(document.getElementById('rent_cuota').value) || 0;
+  if(cuotaAUA <= 0) { if(!silent) showToast('⚠️ Introduce la cuota mensual de AUA'); return; }
+
+  const dias = parseInt(document.getElementById('rent_dias').value) || 5;
+  const semanas = parseFloat(document.getElementById('rent_semanas').value) || 4;
+  const equipos = parseInt(document.getElementById('rent_equipos').value) || 1;
+
+  let totalCosteMes = 0;
+  let totalBtlsSemana = 0;
+  let totalCajasSemana = 0;
+  let detalleHtml = '';
+
+  rows.forEach(row => {
+    const tipo = row.querySelector('.wr-tipo').value;
+    const cajasSem = parseFloat(row.querySelector('.wr-cajas').value) || 0;
+    const btlsCaja = parseFloat(row.querySelector('.wr-btlscaja').value) || 0;
+    const precio = parseFloat(row.querySelector('.wr-precio').value) || 0;
+    const btlsSem = cajasSem * btlsCaja;
+    const costeSem = btlsSem * precio;
+    const costeMes = costeSem * semanas;
+    totalCosteMes += costeMes;
+    totalBtlsSemana += btlsSem;
+    totalCajasSemana += cajasSem;
+    detalleHtml += `<strong>${tipo}:</strong> ${cajasSem} cajas × ${btlsCaja} btl × ${precio.toFixed(2)}€ = <strong>${costeMes.toFixed(2)}€/mes</strong><br>`;
+  });
+
+  const btlsDia = dias > 0 ? (totalBtlsSemana / dias) : 0;
+  const btlsMes = totalBtlsSemana * semanas;
+  const btlsAnio = btlsMes * 12;
+  const cajasMes = totalCajasSemana * semanas;
+  const cajasAnio = cajasMes * 12;
+  const costeAnual = totalCosteMes * 12;
+  const cuotaAuaMes = cuotaAUA * equipos;
+  const cuotaAuaAnual = cuotaAuaMes * 12;
+  const ahorroMes = totalCosteMes - cuotaAuaMes;
+  const ahorroAnual = costeAnual - cuotaAuaAnual;
+  const co2 = Math.round(btlsAnio * 0.08);
+
+  // Consumo grid
+  document.getElementById('res-consumo-grid').innerHTML = `
+    <div style="background:var(--aua-blue-light);border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:24px;font-weight:700;color:var(--aua-blue)">${Math.round(btlsDia)}</div>
+      <div style="font-size:12px;color:var(--aua-gray)">botellas/día de media</div>
+    </div>
+    <div style="background:var(--aua-blue-light);border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:24px;font-weight:700;color:var(--aua-blue)">${Math.round(totalBtlsSemana)}</div>
+      <div style="font-size:12px;color:var(--aua-gray)">botellas/semana</div>
+    </div>
+    <div style="background:var(--aua-blue-light);border-radius:10px;padding:14px;text-align:center">
+      <div style="font-size:24px;font-weight:700;color:var(--aua-blue)">${Math.round(btlsMes)}</div>
+      <div style="font-size:12px;color:var(--aua-gray)">botellas/mes</div>
+    </div>
+  `;
+
+  // Comparativa
+  document.getElementById('res-actual-mes').textContent = totalCosteMes.toFixed(2) + '€';
+  document.getElementById('res-actual-anual').textContent = costeAnual.toFixed(0) + '€/año';
+  document.getElementById('res-actual-detail').innerHTML = detalleHtml +
+    `<strong>Cajas/mes:</strong> ${cajasMes.toFixed(1)} · <strong>Cajas/año:</strong> ${cajasAnio.toFixed(0)}`;
+
+  document.getElementById('res-aua-mes').textContent = cuotaAuaMes.toFixed(2) + '€';
+  document.getElementById('res-aua-anual').textContent = cuotaAuaAnual.toFixed(0) + '€/año';
+  document.getElementById('res-aua-detail').innerHTML =
+    `<strong>Cuota:</strong> ${cuotaAUA.toFixed(2)}€ × ${equipos} equipo(s)<br>
+     Instalación · Mantenimiento 24/365<br>Botellas vidrio · Consumibles`;
+
+  // Ahorro banner
+  const banner = document.querySelector('.saving-banner');
+  banner.style.background = ahorroMes >= 0
+    ? 'linear-gradient(90deg, #27ae60, #2ecc71)'
+    : 'linear-gradient(90deg, #c0392b, #e74c3c)';
+  document.getElementById('res-ahorro-mes').textContent = (ahorroMes >= 0 ? '+' : '') + ahorroMes.toFixed(2) + '€/mes';
+  document.getElementById('res-ahorro-anual').textContent = (ahorroAnual >= 0 ? '+' : '') + ahorroAnual.toFixed(0) + '€/año';
+
+  // Impacto
+  document.getElementById('res-btl-year').textContent = btlsAnio.toLocaleString('es-ES');
+  document.getElementById('res-co2').textContent = co2.toLocaleString('es-ES') + ' kg';
+  document.getElementById('res-cajas-year').textContent = cajasAnio.toFixed(0);
+  document.getElementById('res-btl-dia').textContent = btlsDia.toFixed(1);
+
+  document.getElementById('result-section').style.display = 'block';
+  if(!silent) {
+    document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
+    showToast('✅ Cálculo completado');
+  }
+}
+
+// ===================== INIT =====================
+renderCalendar();
+addWaterRow();
+updateProgress(1);
+showStep(1);
+</script>
+</body>
+</html>
